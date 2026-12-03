@@ -21,6 +21,7 @@ $mostrarAtualizado = isset($_GET['atualizado']);
 $mostrarExcluido = isset($_GET['excluido']);
 $mostrarPersonalizado = isset($_GET['personalizado']);
 $mostrarErroNaoEncontrado = ($_GET['erro'] ?? '') === 'naoencontrado';
+$mostrarErroEmUso = ($_GET['erro'] ?? '') === 'emuso';
 
 // ── Busca os cardápios do usuário logado ──────────────────────────────────
 $cardapios = [];
@@ -124,6 +125,12 @@ $stmt->close();
             <?php if ($mostrarErroNaoEncontrado): ?>
                 <p style="background:#f8e5e5;color:#9b1c1c;padding:10px 14px;border-radius:10px;font-weight:600;">
                     Cardápio não encontrado (ou você não tem permissão para acessá-lo).
+                </p>
+            <?php endif; ?>
+
+            <?php if ($mostrarErroEmUso): ?>
+                <p style="background:#f8e5e5;color:#9b1c1c;padding:10px 14px;border-radius:10px;font-weight:600;">
+                    Este cardápio não pode ser excluído porque seus itens estão vinculados ao histórico de comandas.
                 </p>
             <?php endif; ?>
 
