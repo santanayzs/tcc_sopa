@@ -698,10 +698,13 @@ function csrfField(string $token): string {
           // Campos obrigatórios
           for (const input of form.querySelectorAll('input[required]')) {
             if (!input.checkValidity()) {
+              mostrarMensagem('error', input.validationMessage || mensagensErro['campos']);
+              input.setAttribute('aria-invalid', 'true');
               input.focus();
               e.preventDefault();
               return;
             }
+            input.removeAttribute('aria-invalid');
           }
 
           // Força da senha (cadastro)
